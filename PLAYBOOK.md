@@ -15,10 +15,13 @@ Weekly automation for NairaTrack's Instagram, Facebook and YouTube, posted throu
 | 3 | Mon 26 – Fri 30 Oct 2026 | Done (posts 01–05 in `week3/`) |
 | 4 | Mon 2 – Fri 6 Nov 2026 | Done (posts 01–05 in `week4/`). Series complete |
 | 5 | Mon 7 – Fri 11 Dec 2026 (month 2, week 1) | Done (posts 01–05 in `week5/`), run on request on 6 Dec 2026 |
+| 6 | Mon 14 – Fri 18 Dec 2026 (month 2, week 2) | To do |
+| 7 | Mon 21 – Fri 25 Dec 2026 (month 2, week 3) | To do |
+| 8 | Mon 28 Dec 2026 – Fri 1 Jan 2027 (month 2, week 4) | To do |
 
 - One post per day, Monday to Friday, at **20:52 Europe/Helsinki** (18:52 Lagos time).
 - Week 2 reuses the unused card `week1/04_part_payment` (part-payment wahala) as one of its 5 posts; render it into `week2/`.
-- After week 4 is scheduled, do nothing more; the series is complete.
+- Month 1 (weeks 1–4) is complete. Month 2 (weeks 5–8) confirmed by the owner on 6 Dec 2026. After week 8 is scheduled, do nothing more until the owner confirms another month.
 
 ## Content rules
 - Audience: Nigerian small business owners (market vendors, fashion designers, retailers, clinics, travel agents, etc.).
@@ -42,13 +45,13 @@ Weekly automation for NairaTrack's Instagram, Facebook and YouTube, posted throu
 - Providers: instagram, facebook, youtube.
 - `instagramData`: `{"type":"REEL","showReelOnFeed":true,"isAiGenerated":false}`
 - `facebookData`: `{"type":"REEL"}`
-- `youtubeData`: `{"title":"<hook> | NairaTrack #Shorts","type":"short","privacy":"public","tags":[...],"category":"PEOPLE_BLOGS","madeForKids":false}` (title under 100 characters).
+- `youtubeData`: `{"title":"<search-style title> #Shorts","type":"short","privacy":"public","tags":[...],"category":"PEOPLE_BLOGS","madeForKids":false}` (title under 100 characters).
 - `videoCoverMilliseconds`: 2000 (so the thumbnail shows the full design).
 - Caption: repeat the text from the image first (headline + supporting line) so people who can't play the video can still read it, then 1–2 short lines on the solution, the CTA line "👉 <phrase> nairatrack.com.ng", then 5 hashtags, e.g. #NigerianBusiness #SmallBusinessNigeria #LagosBusiness #DigitalReceipts #ReceiptTemplate #InvoiceNigeria.
 - Before scheduling, check `getScheduledPosts` for the week so nothing is doubled. After scheduling, confirm each result's media became a `static.metricool.com` URL.
 
-## Month 2 (from Nov 2026, not yet active)
-- Owner wants video titles changed to be hyper-focused. Agree the new title style with him before month 2 starts; month 1 runs keep the current title format.
+## YouTube title style (month 2 onwards, agreed 6 Dec 2026)
+- Hyper-focused, written like what people type into search, ending in `#Shorts`, under 100 characters. Examples: "How to send a receipt on WhatsApp in Nigeria #Shorts", "Invoice vs receipt: what's the difference? #Shorts", "How to track customers owing you money #Shorts". (Month 1 used "<hook> | NairaTrack #Shorts".)
 
 ## Log
 - Week 1: 01 published 10 Oct (IG, FB, YT). 02, 03, 05, 06 scheduled 12–15 Oct at 20:52.
