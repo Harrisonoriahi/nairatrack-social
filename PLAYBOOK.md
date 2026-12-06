@@ -16,7 +16,7 @@ Weekly automation for NairaTrack's Instagram, Facebook and YouTube, posted throu
 | 4 | Mon 2 – Fri 6 Nov 2026 | Done (posts 01–05 in `week4/`). Series complete |
 | 5 | Mon 7 – Fri 11 Dec 2026 (month 2, week 1) | Done (posts 01–05 in `week5/`), run on request on 6 Dec 2026 |
 | 6 | Mon 14 – Fri 18 Dec 2026 (month 2, week 2) | To do |
-| 7 | Mon 21 – Fri 25 Dec 2026 (month 2, week 3) | To do |
+| 7 | Mon 21 – Fri 25 Dec 2026 (month 2, week 3) | To do. Owner wants a post on Christmas Day (Fri 25 Dec) too |
 | 8 | Mon 28 Dec 2026 – Fri 1 Jan 2027 (month 2, week 4) | To do |
 
 - One post per day, Monday to Friday, at **20:52 Europe/Helsinki** (18:52 Lagos time).
