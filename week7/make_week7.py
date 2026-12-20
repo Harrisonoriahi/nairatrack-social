@@ -66,52 +66,36 @@ def tag(d, text, y, bg):
 CHECK = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", s)
 BRIGHT = (120, 220, 110)
 
-# 1 — travelling for Christmas
-bg = NAVY; im, d = base(bg)
-tag(d, "CHRISTMAS TRAVEL", 310, bg)
-y = block(d, "Going to the village? Your shop records can follow you.", font("Black", 80), 80, 390, W - 160, WHITE, 1.15)
-y = block(d, "The receipt book stays in the shop. Customers still pay and ask “how much I remain?” while you're on the road.", font("Medium", 40), 80, y + 30, W - 220, MUTED, 1.3)
-block(d, "NairaTrack keeps payments, balances and receipts on your phone, wherever you travel.", font("Bold", 42), 80, y + 40, W - 160, BRIGHT, 1.22)
-footer(d, "Visit", "nairatrack.com.ng", bg); im.save(f"{OUT}/01_village_travel.png")
+def tip(bg, label, headline, hsize, why, solution, out, boxed=False):
+    im, d = base(bg)
+    tag(d, label, 310, bg)
+    head = NAVY if bg in (WHITE, LIGHT) else WHITE
+    sub = {NAVY: MUTED, GREEN: (225, 245, 222)}.get(bg, (60, 80, 85))
+    sol = {NAVY: BRIGHT}.get(bg, DGREEN)
+    y = block(d, headline, font("Black", hsize), 80, 390, W - 160, head, 1.15)
+    y = block(d, why, font("Medium", 40), 80, y + 30, W - 200, sub, 1.3)
+    if boxed:
+        d.rounded_rectangle((80, y + 35, W - 80, y + 230), 30, fill=WHITE, outline=GREEN, width=4)
+        block(d, solution, font("Bold", 38), 120, y + 65, W - 240, DGREEN, 1.25)
+    else:
+        block(d, solution, font("Bold", 42), 80, y + 40, W - 160, sol, 1.22)
+    footer(d, "Visit", "nairatrack.com.ng", bg); im.save(f"{OUT}/{out}.png")
 
-# 2 — recurring monthly payers
-bg = WHITE; im, d = base(bg)
-tag(d, "EVERY MONTH", 310, bg)
-y = block(d, "Same customers. Every month. Same chase.", font("Black", 84), 80, 390, W - 160, NAVY, 1.15)
-items = ["School fees, rent, monthly supplies", "“Abeg remind me, I forget”"]
-y += 35
-for t in items:
-    d.rounded_rectangle((80, y, W - 80, y + 90), 24, fill=(245, 240, 228))
-    block(d, t, font("SemiBold", 36), 115, y + 24, W - 230, (150, 100, 20))
-    y += 104
-block(d, "NairaTrack tracks who has paid this month and sends payment reminders for you.", font("Bold", 40), 80, y + 25, W - 160, DGREEN, 1.22)
-footer(d, "Go to", "nairatrack.com.ng", bg); im.save(f"{OUT}/02_monthly_payers.png")
-
-# 3 — handwritten maths errors
-bg = GREEN; im, d = base(bg)
-tag(d, "BIRO MATHS", 310, bg)
-y = block(d, "One wrong total. One angry customer.", font("Black", 80), 80, 390, W - 160, WHITE, 1.15)
-y = block(d, "₦18,500 + ₦7,000, written in a hurry as ₦24,500. Now the customer thinks you're cheating.", font("Medium", 42), 80, y + 30, W - 200, (225, 245, 222), 1.3)
-d.rounded_rectangle((80, y + 40, W - 80, y + 235), 30, fill=WHITE)
-block(d, "NairaTrack keeps every payment and balance in clear digital receipts. No more biro maths.", font("Bold", 38), 120, y + 70, W - 240, DGREEN, 1.25)
-footer(d, "Try it at", "nairatrack.com.ng", bg); im.save(f"{OUT}/03_wrong_total.png")
-
-# 4 — know your best customers
-bg = LIGHT; im, d = base(bg)
-tag(d, "KNOW YOUR CUSTOMERS", 310, bg)
-y = block(d, "Who are your best customers? Can you name them?", font("Black", 76), 80, 390, W - 160, NAVY, 1.15)
-y = block(d, "Some buy every week. Some bought once in March. Without records, they all look the same.", font("Medium", 40), 80, y + 30, W - 200, (60, 80, 85), 1.3)
-d.rounded_rectangle((80, y + 35, W - 80, y + 230), 30, fill=WHITE, outline=GREEN, width=4)
-block(d, "NairaTrack keeps each customer's payments and receipts together, so you see who buys most.", font("Bold", 38), 120, y + 65, W - 240, DGREEN, 1.25)
-footer(d, "Visit", "nairatrack.com", bg); im.save(f"{OUT}/04_best_customers.png")
-
-# 5 — Christmas Day
-bg = NAVY; im, d = base(bg)
-tag(d, "MERRY CHRISTMAS", 310, bg)
-y = block(d, "Merry Christmas! Rest today. Let the reminders work.", font("Black", 82), 80, 390, W - 160, WHITE, 1.15)
-y = block(d, "Enjoy the rice and the family. You no need to call any customer about money today.", font("Medium", 42), 80, y + 30, W - 220, MUTED, 1.3)
-block(d, "NairaTrack sends payment reminders and tracks every balance while you celebrate.", font("Bold", 44), 80, y + 40, W - 160, BRIGHT, 1.22)
-footer(d, "Switch at", "nairatrack.com.ng", bg); im.save(f"{OUT}/05_christmas_day.png")
+tip(NAVY, "BUSINESS TIP", "Take a deposit before you start any custom order.", 80,
+    "Half upfront covers your materials. If the customer disappears, you are not left carrying the loss.",
+    "Record the deposit in NairaTrack and send a receipt that shows the balance still due.", "01_tip_deposit")
+tip(WHITE, "BUSINESS TIP", "Remind customers before the due date, not after.", 80,
+    "A friendly heads-up gives them time to plan. After the date, it starts to feel like begging.",
+    "NairaTrack sends automatic payment reminders, so you never forget to follow up.", "02_tip_remind_early", boxed=True)
+tip(GREEN, "BUSINESS TIP", "Give a receipt for every payment. Even ₦2,000.", 80,
+    "Small payments are the first ones forgotten. No receipt means no proof when you need it.",
+    "Send a digital receipt from NairaTrack on WhatsApp, SMS, Telegram or email in seconds.", "03_tip_every_payment", boxed=True)
+tip(LIGHT, "BUSINESS TIP", "A few customers bring most of your money. Know them.", 78,
+    "Check who paid you most this year. Call them first in January and give them first pick of new stock.",
+    "NairaTrack keeps each customer's payments together, so your best customers are easy to see.", "04_tip_top_customers", boxed=True)
+tip(NAVY, "CHRISTMAS TIP", "Merry Christmas! Start January knowing who owes you.", 78,
+    "Before the year ends, list every customer balance. Then you enter 2027 knowing exactly what money is coming.",
+    "NairaTrack shows every outstanding balance in one dashboard and sends the reminders.", "05_tip_year_end_list")
 
 names = sorted(n for n in os.listdir(OUT) if n[0].isdigit() and n.endswith(".png"))
 sheet = Image.new("RGB", (3 * 450 + 40, 2 * 563 + 30), (225, 225, 225))
